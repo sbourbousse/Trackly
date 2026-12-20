@@ -3,13 +3,13 @@
 ## Vue d'Ensemble
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    Trackly - Monolithe Modulaire            │
+│                    Arrivo - Monolithe Modulaire             │
 └─────────────────────────────────────────────────────────────┘
 
 ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐
 │  Frontend    │  │  Frontend    │  │  Frontend    │  │  Frontend        │
 │  Business    │  │  Driver      │  │  Tracking    │  │  Landing Page    │
-│  (SvelteKit) │  │  (PWA)       │  │  (Svelte)    │  │  (Next.js, SEO)  │
+│  (SvelteKit) │  │  (PWA)       │  │  (Next.js)   │  │  (Next.js, SEO)  │
 └──────┬───────┘  └──────┬───────┘  └──────┬───────┘  └────────┬─────────┘
        │                     │                     │
        │                     │                     │
@@ -24,8 +24,8 @@
           │                  │                  │
     ┌─────▼─────┐    ┌───────▼──────┐   ┌──────▼──────┐
     │ PostgreSQL │    │  SignalR Hub │   │  Intégrations│
-    │ (Multi-    │    │  (Typé)      │   │  (Stripe,    │
-    │  Tenant)   │    │              │   │   SMS, Maps) │
+    │ (Multi-    │    │  (Typé)      │   │  (Resend,    │
+    │  Tenant)   │    │              │   │   Stadia)    │
     └────────────┘    └──────────────┘   └──────────────┘
 ```
 
@@ -79,22 +79,24 @@ Backend (Features/Orders)
 - Gestion des connexions clients
 
 ### Features/SMS
-- Intégration Twilio/Vonage
-- Envoi de notifications
-- Liens de tracking
+- Non implémenté au 2026-12-20 (Twilio/Vonage absents du code)
+
+### Features/Email
+- Resend : envoi du code de vérification à l'inscription
 
 ### Features/Billing
-- Intégration Stripe
-- Gestion des abonnements
-- Vérification des quotas
+- Quotas Starter implémentés (25 livraisons/mois, 3 livreurs)
+- Stripe et passage Pro : non implémentés
 
-### Features/Mapbox
-- **Directions API** : itinéraire (géométrie + durée + distance) entre points (siège → livraisons par Sequence).
-- **Matrix API** : matrice des durées/distances (utilisée via Directions pour les legs consécutifs).
-- **Isochrone API** : polygones « accessibles en X min » depuis le siège social.
-- Token : `MAPBOX_ACCESS_TOKEN` (env ou config), jamais exposé au client pour ces appels.
-- Endpoints exposés : `GET /api/routes/{routeId}/travel-times`, `GET /api/routes/{routeId}/route-geometry`, `GET /api/tenants/me/isochrones?minutes=10,20,30`.
-- Carte frontend : Leaflet affiche polylignes (itinéraires) et polygones (isochrones) renvoyés par le backend.
+### Features/StadiaMaps (runtime) et Features/Mapbox (code alternatif)
+- Le runtime enregistre `StadiaMapsService` comme `IMapboxService`.
+- **Directions** : itinéraire (géométrie + durée + distance) entre points.
+- **Matrix** : matrice des durées/distances.
+- **Isochrone** : polygones « accessibles en X min » depuis le siège social.
+- Géocodage : Nominatim (`GET /api/geocode`).
+- `MapboxService` reste dans le dépôt mais n'est pas branché en DI.
+- Endpoints : `GET /api/routes/{routeId}/travel-times`, `GET /api/routes/{routeId}/route-geometry`, `GET /api/tenants/me/isochrones`.
+- Carte frontend : Leaflet (tuiles Stadia ou OSM) affiche polylignes et isochrones.
 
 ## Isolation Multi-Tenant
 

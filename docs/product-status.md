@@ -1,60 +1,76 @@
-# Statut Produit - Trackly
+# Statut Produit - Arrivo
 
-Date: 2026-01-29
-Sources: `docs/current-sprint.md`, `docs/project-log.md`, `project-roadmap.md`, `todo.md`, `frontend-driver/README.md`
+Date: 2026-12-20
+Sources: audit du code `main` (`273268b`), `PROJECT_STATE.md`, `ROADMAP.md`, `todo.md`
 
-## Fonctionnalites faites (Fini)
+Produit : **Arrivo** (`arrivo.pro`). Dépôt : `sbourbousse/Trackly`.
+Dernière activité code sur `main` : 2026-03-01.
+
+## Fonctionnalités faites
 
 ### Backend
-- API Minimal .NET 9 operationnelle (auth, orders, deliveries, drivers)
+- API Minimal .NET 9 (auth, orders, deliveries, routes, drivers, tenants, billing quota, geocode)
 - Multi-tenancy (TenantId + Global Query Filters + middleware)
-- Base PostgreSQL + EF Core + migrations + seed dev
-- Quota freemium Starter applique sur creation de commandes
-- SignalR Hub tracking (join group, update GPS, status)
-
-### Frontend Business (Dashboard)
-- SvelteKit + Svelte 5 Runes + Tailwind
-- Pages: login, dashboard, commandes, import, tournees, detail tournee
-- Stores globaux (auth, orders, deliveries)
-- Client API + refresh automatique listes
-- Client SignalR pour suivi temps reel
-
-### Frontend Driver (PWA)
-- PWA initialisee (manifest + service worker)
-- Pages: login, liste livraisons, detail livraison
-- GPS natif + envoi position toutes les 5s via SignalR
-- Validation livraison + UI usage exterieur
-
-## Fonctionnalites a faire (Backlog)
-
-### Frontend Tracking (client)
-- Projet Svelte minimal + page `/tracking/[deliveryId]`
-- Client SignalR ultra-leger + carte position livreur
-- Statut livraison + animation mouvement
-- Optimisation bundle < 50kb
-
-### Backend & Integrations
-- Stripe Billing (plans + webhooks)
-- SMS (Twilio/Vonage) + envoi lien tracking
-- Google Maps (geocodage + itineraires)
-- Tests unitaires backend (xUnit)
-- Swagger / doc API
-- Monitoring & logging (Serilog)
+- PostgreSQL + EF Core + 15 migrations + seed dev
+- Auth commerçant : inscription, vérification email Resend, login JWT
+- Quota Starter : 25 livraisons/mois et 3 livreurs
+- SignalR TrackingHub (groupes, GPS, statuts)
+- Géocodage Nominatim ; routing / matrix / isochrones Stadia Maps
+- Endpoint public de tracking client
 
 ### Frontend Business
-- Creation manuelle commandes / tournees
-- Statistiques + KPIs avances
-- Export CSV + historique tournees
-- Graphiques de performance
+- SvelteKit + Svelte 5 + Tailwind
+- Login / inscription multi-étapes
+- Dashboard, commandes, import CSV, livraisons, tournées, livreurs, cartes, settings
+- SignalR, mode démo / offline, dataset Montpellier
+- Filtres de période, graphiques interactifs, cache SWR
 
-### Transversal
-- Types partages C# -> TS (NSwag/TypeGen)
-- CI/CD + deploiements (backend + frontends)
+### Frontend Driver
+- PWA (manifest + service worker)
+- Login par ID livreur, liste, détail, validation / échec
+- GPS + envoi SignalR toutes les 5 s
+- Mode offline / démo
 
-## Dettes techniques proposees (tickets)
+### Frontend Tracking
+- Next.js, page `/tracking/[deliveryId]`
+- API publique + SignalR + carte Leaflet
 
-- Remplacer le fallback JWT dev par une variable locale documentee
-- Proteger ou supprimer les endpoints debug publics (drivers/tenants)
-- Remplacer les donnees mockees du dashboard Business par l'API
-- Ajouter tenantId au client SignalR Business (aligner avec le hub)
-- Consolider roadmap/todo pour eviter les ecarts de statut
+### Landing
+- Next.js, SEO, CGU / confidentialité / mentions
+- Marque Arrivo et domaine `arrivo.pro`
+
+### Qualité / infra
+- Playwright E2E (~54 cas) sur business, driver, tracking
+- CI build GitHub Actions ; déploiements Railway / Vercel manuels
+
+## Fonctionnalités à faire
+
+### Sécurité
+- JWT obligatoire sur l'API métier (aujourd'hui `X-Tenant-Id` suffit)
+- Auth livreur au-delà de l'ID
+- Expiration du code email
+
+### Billing & SMS
+- Stripe Billing, webhooks, upgrade Pro
+- SMS + envoi du lien de tracking
+
+### Produit
+- Aligner CTA landing `/signup` et `/demo`
+- Harmoniser quota affiché (20 vs 25)
+- Brancher mot de passe / profil dans settings
+- Notifications settings
+
+### Qualité
+- CI backend .NET 9
+- Tests xUnit
+- OpenAPI
+- Types partagés `shared/`
+
+## Dettes techniques
+
+- Identité technique encore Trackly (namespaces, Docker, localStorage) alors que le produit est Arrivo
+- `MapboxService` présent mais non enregistré ; runtime = Stadia
+- CI `1-ci-build.yml` installe .NET 8 pour un projet `net9.0`
+- Endpoints debug / bootstrap tenant à revoir hors développement
+- `docs/architecture.md` et plusieurs README frontend encore en retard (Trackly, Svelte tracking, Google Maps)
+- Branches distantes obsolètes à nettoyer ; `develop` et `testing` en retard sur `main`

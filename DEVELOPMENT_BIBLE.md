@@ -1,10 +1,20 @@
-# 📚 Trackly Development Bible
+# 📚 Arrivo Development Bible
 
 > Guide complet du workflow de développement et historique des décisions
+> Produit : **Arrivo** (`arrivo.pro`) — dépôt GitHub `sbourbousse/Trackly`
+> Identité technique historique : Trackly (namespaces, Docker, clés)
 
 ---
 
 ## 📅 Chronologie des Actions
+
+### 2026-12-20 - Audit et réalignement documentaire
+
+Le code sur `main` n'a plus bougé depuis le 2026-03-01 (`273268b`). L'audit constate un MVP fonctionnel :
+backend .NET 9, 4 frontends, SignalR, Stadia Maps, Resend, quotas Starter, landing Arrivo.
+Restent hors scope commercial : JWT obligatoire, Stripe, SMS, CTA landing, CI .NET 9.
+
+`main` est la branche de vérité. `develop` et `testing` sont en retard. Les déploiements Railway / Vercel sont manuels.
 
 ### 2026-02-14 - Session de développement
 
@@ -132,7 +142,7 @@ flowchart LR
     end
     
     subgraph "7. MERGE"
-        O[Merge vers develop]
+        O[Merge vers main]
         Q[Supprimer branche]
     end
     
@@ -147,26 +157,24 @@ flowchart LR
 ```mermaid
 flowchart TB
     subgraph "Branches"
-        MAIN[main<br/>Production]
-        DEV[develop<br/>Intégration]
+        MAIN[main<br/>Vérité / Production]
+        DEV[develop<br/>Historique, en retard]
         F1[feature/X<br/>Développement]
         F2[feature/Y<br/>Développement]
     end
     
     subgraph "Règles"
-        R1[Toujours partir de develop]
-        R2[PR vers develop]
+        R1[Partir de main]
+        R2[PR vers main]
         R3[Jamais de push direct]
         R4[CI doit passer]
     end
     
-    DEV -->|checkout| F1
-    DEV -->|checkout| F2
+    MAIN -->|checkout| F1
+    MAIN -->|checkout| F2
     
-    F1 -->|push + PR| DEV
-    F2 -->|push + PR| DEV
-    
-    DEV -->|PR + review| MAIN
+    F1 -->|push + PR| MAIN
+    F2 -->|push + PR| MAIN
     
     R1 -.-> F1
     R2 -.-> F1
@@ -208,38 +216,25 @@ mindmap
 ```mermaid
 flowchart TB
     subgraph "Triggers"
-        T1[Push develop/main]
-        T2[PR vers develop]
-        T3[PR vers main]
-        T4[Manual dispatch]
+        T1[Push main / develop / testing]
+        T2[PR vers main / develop]
+        T3[Manual dispatch]
     end
     
     subgraph "Workflows"
-        W1[CI - Build & Lint]
-        W2[Vercel Preview]
-        W3[Vercel Production]
-        W4[Railway Deploy]
-        W5[GHCR Images]
-        W6[E2E Tests<br/>MANUEL UNIQUEMENT]
+        W1[1-ci-build<br/>Build auto]
+        W2[2-deploy-backend<br/>MANUEL]
+        W3[3-deploy-frontends<br/>MANUEL]
+        W4[4-deploy-all<br/>MANUEL]
+        W5[5-e2e-tests<br/>MANUEL]
     end
     
-    T1 -->|develop| W1
-    T1 -->|main| W1
-    T1 -->|main + backend change| W4
-    
+    T1 --> W1
     T2 --> W1
-    T2 --> W2
-    
-    T3 --> W1
-    T3 -->|si E2E demandé| W6
-    
-    T4 --> W6
-    
-    W1 -->|success + PR| W2
-    W1 -->|success + main| W3
-    W1 -->|success + main| W4
-    
-    W5 -->|on path change| W4
+    T3 --> W2
+    T3 --> W3
+    T3 --> W4
+    T3 --> W5
 ```
 
 ### Séquence de Déploiement
@@ -253,27 +248,17 @@ sequenceDiagram
     participant Rail as Railway
     
     Dev->>Git: Push sur feature/X
-    Dev->>Git: Créer PR → develop
+    Dev->>Git: Créer PR → main
     
-    Git->>Act: Trigger workflow CI
-    Act->>Act: Build & Lint
+    Git->>Act: Trigger 1-ci-build
+    Act->>Act: Build backend + 4 frontends
     Act-->>Git: Status check
     
-    par Déploiements parallèles
-        Act->>Ver: Deploy Preview
-        Ver-->>Act: URL Preview
-    end
-    
     Dev->>Git: Merge PR
-    Git->>Act: Push develop
+    Dev->>Act: workflow_dispatch deploy (manuel)
     
-    Act->>Ver: Deploy Preview develop
-    
-    Dev->>Git: PR develop → main
-    Git->>Act: CI + Deploy Prod
-    
-    Act->>Ver: Deploy Production
-    Act->>Rail: Redeploy Backend
+    Act->>Ver: Deploy Production Vercel
+    Act->>Rail: Redeploy Backend Railway
     
     Ver-->>Dev: URLs prod disponibles
     Rail-->>Dev: Backend à jour
@@ -292,7 +277,7 @@ flowchart TD
     B -->|Bug| D[Analyser logs/erreurs]
     B -->|Config| E[Vérifier env/secrets]
     
-    C --> F[Créer branche feature/]
+    C --> F[Créer branche feature/ depuis main]
     D --> F
     E --> F
     
@@ -314,7 +299,7 @@ flowchart TD
 
 ```markdown
 - [ ] CI passe (Build OK)
-- [ ] Pas de conflits avec develop
+- [ ] Pas de conflits avec main
 - [ ] Description de PR claire
 - [ ] Lien vers feature doc si applicable
 - [ ] Screenshots si UI modifiée
@@ -391,9 +376,11 @@ Pour chaque feature :
 ## 🔗 Liens Rapides
 
 - **Repo** : https://github.com/sbourbousse/Trackly
+- **Produit** : https://arrivo.pro
 - **Backend** : https://backend-production-050e.up.railway.app
 - **Vercel Dashboard** : https://vercel.com/sbourbousses-projects
 - **Railway Dashboard** : https://railway.app/dashboard
+- **État projet** : `PROJECT_STATE.md` / `ROADMAP.md`
 
 ---
 
@@ -413,11 +400,12 @@ Pour chaque feature :
 
 ### Bonnes pratiques établies
 1. ✅ E2E uniquement manuel
-2. ✅ Preview Vercel sur chaque PR
+2. ✅ Déploiements Vercel / Railway déclenchés manuellement
 3. ✅ Backend Railway séparé des frontends
 4. ✅ CORS avec patterns pour les URLs de preview
+5. ✅ `main` comme branche de vérité (ne plus s'appuyer sur `develop` tant qu'elle n'est pas rattrapée)
 
 ---
 
-*Dernière mise à jour : 2026-02-14*
+*Dernière mise à jour : 2026-12-20*
 *Prochaine review : À chaque nouvelle feature*

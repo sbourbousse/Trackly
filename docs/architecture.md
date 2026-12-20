@@ -9,7 +9,7 @@ title: Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                         ARCHITECTURE TRACKLY                        │
+│                         ARCHITECTURE ARRIVO                         │
 └─────────────────────────────────────────────────────────────────────┘
 
   ┌───────────────────────────────────────────────────────────────┐
@@ -18,7 +18,7 @@ title: Architecture
   ├─────────────────┬──────────────────┬──────────────────────────┤
   │                 │                  │                          │
   │  🎨 Business    │  📱 Driver       │  🔍 Tracking             │
-  │  SvelteKit      │  SvelteKit       │  Next.js                 │
+  │  SvelteKit      │  Svelte 5 Vite   │  Next.js                 │
   │                 │  PWA             │                          │
   │  Port: 5173     │  Port: 5175      │  Port: 3004              │
   │                 │                  │                          │
@@ -34,7 +34,7 @@ title: Architecture
            │           BACKEND                    │
            │       (Railway + Docker)             │
            │                                      │
-           │  ⚙️ .NET 8 API                      │
+           │  ⚙️ .NET 9 API                      │
            │  📡 SignalR /hubs/tracking          │
            │  🗄️ PostgreSQL                      │
            │                                      │
@@ -51,10 +51,9 @@ title: Architecture
 
 | Événement | Workflows lancés | Cible |
 |-----------|------------------|-------|
-| Push sur `develop` | Build & Lint, Vercel Preview | Preview |
-| Push sur `main` | Build & Lint, Vercel Production, Railway Deploy | Production |
-| PR vers `develop` | Build & Lint, Vercel Preview | Preview PR |
-| Manual (workflow_dispatch) | E2E Tests | - |
+| Push sur `main` / `develop` / `testing` | `1-ci-build` (build backend + 4 frontends) | CI |
+| PR vers `main` / `develop` | `1-ci-build` | CI |
+| Manual (workflow_dispatch) | Deploy backend / frontends / all, E2E | Production ou preview |
 
 ### Séquence de déploiement
 
@@ -65,32 +64,19 @@ title: Architecture
 
   Développeur
        │
-       │ git push origin main
+       │ PR mergée sur main  →  CI build auto
+       │ workflow_dispatch   →  deploy manuel
        ▼
   ┌─────────────────────────────────────────────────────────────┐
   │                      GITHUB ACTIONS                          │
   ├─────────────────────────────────────────────────────────────┤
   │                                                              │
-  │  1. CHECKOUT                                                  │
-  │     └─ Récupérer le code                                     │
+  │  1. 1-ci-build (auto)                                        │
+  │     └─ Build backend + 4 frontends                          │
   │                                                              │
-  │  2. SETUP NODE.JS                                            │
-  │     └─ Version 20, cache npm                                 │
-  │                                                              │
-  │  3. INSTALL DEPENDENCIES                                     │
-  │     └─ npm ci                                                │
-  │                                                              │
-  │  4. BUILD                                                    │
-  │     └─ npm run build                                         │
-  │     └─ Vérifie TypeScript, génère dist/                     │
-  │                                                              │
-  │  5. VERCEL DEPLOY                                            │
-  │     ├─ frontend-business → production                       │
-  │     ├─ frontend-tracking → production                       │
-  │     └─ frontend-landing    → production                     │
-  │                                                              │
-  │  6. RAILWAY REDEPLOY                                         │
-  │     └─ Backend uniquement                                   │
+  │  2. 4-deploy-all (manuel)                                    │
+  │     ├─ Backend → GHCR + Railway                             │
+  │     └─ Frontends → Vercel                                   │
   │                                                              │
   └─────────────────────────────────────────────────────────────┘
        │
@@ -109,49 +95,27 @@ title: Architecture
 
 ## 📁 Workflows GitHub Actions
 
-### CI (Turborepo)
+### CI automatique
 
-**Fichier** : `.github/workflows/ci.yml`
+**Fichier** : `.github/workflows/1-ci-build.yml`
 
-**Jobs** :
-1. **Build & Lint** (toujours)
-   - Install dependencies
-   - Build
-   - ~~Lint~~ (désactivé)
+- Build backend (`dotnet build`) — le workflow installe encore le SDK .NET 8 alors que le projet cible `net9.0`
+- Build des 4 frontends (`npm ci` + `npm run build`)
+- Déclenché sur push `main` / `develop` / `testing` et PR vers `main` / `develop`
 
-2. **Vercel Preview** (PR uniquement)
-   - Déploie les 3 frontends en preview
-   - Commente la PR avec les URLs
+### Déploiements manuels
 
-3. **Vercel Production** (main uniquement)
-   - Déploie en production
+| Fichier | Rôle |
+|---------|------|
+| `2-deploy-backend.yml` | Image Docker GHCR + redeploy Railway |
+| `3-deploy-frontends.yml` | Déploie un ou tous les frontends sur Vercel |
+| `4-deploy-all.yml` | Backend + 4 frontends |
 
-4. **Railway Redeploy** (main uniquement)
-   - Redéploie uniquement le backend
+### E2E Tests (manuel)
 
-### E2E Tests (Manuel uniquement)
+**Fichier** : `.github/workflows/5-e2e-tests.yml`
 
-**Fichier** : `.github/workflows/e2e-tests.yml`
-
-⚠️ **Déclenchement manuel uniquement** via `workflow_dispatch`
-
-Pour lancer :
-```
-GitHub → Actions → E2E Tests → Run workflow
-```
-
-**Jobs** :
-- test-business (Playwright)
-- test-driver (Playwright)
-- test-tracking (Playwright)
-
-### GHCR Images
-
-**Fichier** : `.github/workflows/ghcr.yml`
-
-- Build les images Docker
-- Push vers GitHub Container Registry
-- Déclenche Railway redeploy
+Playwright sur business, driver et tracking. Les anciens workflows (`ci.yml`, `e2e-tests.yml`, `ghcr.yml`, etc.) sont archivés dans `.github/workflows/old/`.
 
 ---
 
@@ -162,7 +126,8 @@ GitHub → Actions → E2E Tests → Run workflow
 | Projet | Framework | Build Command | Output |
 |--------|-----------|---------------|--------|
 | frontend-business | SvelteKit | `vite build` | `.svelte-kit/output` |
-| frontend-driver | SvelteKit | `vite build` | `.svelte-kit/output` |
+| frontend-driver | Svelte 5 + Vite | `vite build` | `dist/` |
+| frontend-landing-page | Next.js | `next build` | `.next/` |
 | frontend-tracking | Next.js | `next build` | `.next/standalone` |
 
 **Variables d'environnement** (Repository secrets) :
@@ -174,7 +139,7 @@ GitHub → Actions → E2E Tests → Run workflow
 
 ### Railway (Backend)
 
-**Service** : .NET 8 Web API
+**Service** : .NET 9 Web API
 
 **Variables d'environnement** :
 - `DATABASE_URL` (PostgreSQL)
@@ -184,7 +149,7 @@ GitHub → Actions → E2E Tests → Run workflow
 
 **Build** :
 ```dockerfile
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+FROM mcr.microsoft.com/dotnet/aspnet:9.0
 COPY backend/ /app
 WORKDIR /app
 EXPOSE 8000

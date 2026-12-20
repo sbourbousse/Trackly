@@ -1,6 +1,6 @@
-# Trackly — Landing Page
+# Arrivo — Landing Page
 
-Landing page optimisée SEO pour **Trackly**, SaaS de gestion de livraisons pour TPE et artisans.
+Landing page optimisée SEO pour **Arrivo** (`arrivo.pro`), SaaS de gestion de livraisons pour TPE et artisans.
 
 ## Stack
 

@@ -34,7 +34,7 @@ Ce workflow garantit la qualité du code et la stabilité de la production.
            ▼
     ┌──────────────┐
     │   LIVRAISON  │  ← Commit conventionnel, push
-    │              │     Créer PR vers develop
+    │              │     Créer PR vers main
     └──────┬───────┘
            │
            ▼
@@ -59,7 +59,7 @@ Ce workflow garantit la qualité du code et la stabilité de la production.
 ┌──────────┐                   │
 │  MERGE   │←──────────────────┘
 │ vers     │
-│ develop  │
+│ main     │
 └──────────┘
 ```
 
@@ -71,8 +71,8 @@ Ce workflow garantit la qualité du code et la stabilité de la production.
 
 ```bash
 # S'assurer d'être à jour
-git checkout develop
-git pull origin develop
+git checkout main
+git pull origin main
 
 # Créer la branche
 git checkout -b feature/nom-feature
@@ -113,22 +113,15 @@ git push -u origin feature/nom-feature
 
 ### 4. Attendre le CI
 
-GitHub Actions lance automatiquement :
-- Build & Lint
-- Vercel Preview Deployment
+GitHub Actions lance automatiquement `1-ci-build` :
+- Build backend
+- Build des 4 frontends
 
-| Check | Description | Temps |
-|-------|-------------|-------|
-| Build | Compilation TypeScript | ~1 min |
-| Lint | Vérification code style | ~30 sec |
-| Vercel | Déploiement preview | ~2 min |
+Les déploiements Vercel / Railway et les tests E2E se lancent **manuellement**.
 
-### 5. Tester la preview
+### 5. Tester
 
-Vercel commente automatiquement la PR avec l'URL preview :
-```
-🚀 Deploy Preview: https://trackly-frontend-business-xxx.vercel.app
-```
+Vérifier le build CI, puis tester en local ou via un déploiement manuel si besoin.
 
 ### 6. Merger
 
@@ -143,8 +136,8 @@ GitHub PR → Merge pull request → Create a merge commit
 
 - [ ] Code review (par soi-même ou pair)
 - [ ] CI passe (tous les checks verts)
-- [ ] Testé en preview Vercel
-- [ ] Pas de conflits avec `develop`
+- [ ] Testé en local (et en preview si un deploy manuel a été lancé)
+- [ ] Pas de conflits avec `main`
 - [ ] Description de PR claire
 - [ ] Screenshots si changement UI
 
@@ -171,10 +164,10 @@ main (production)
 ```
 
 **Branches :**
-- `main` : production stable
-- `develop` : intégration, features validées
-- `testing` : environnement de test isolé (backend instable)
-- `feature/*` : une branche par feature
+- `main` : vérité du code et production
+- `develop` : ancienne branche d'intégration, en retard sur `main` depuis février 2026
+- `testing` : ancien environnement de test, également en retard
+- `feature/*` : une branche par feature, PR vers `main`
 
 ---
 
@@ -202,9 +195,9 @@ git push origin testing
 ### Scénario : Ajouter un bouton sur la page commandes
 
 ```bash
-# 1. Checkout develop
-git checkout develop
-git pull origin develop
+# 1. Checkout main
+git checkout main
+git pull origin main
 
 # 2. Créer branche
 git checkout -b feature/order-delete-button
@@ -225,7 +218,7 @@ git push -u origin feature/order-delete-button
 
 # 6. Créer PR (via URL GitHub ou interface)
 # GitHub → Compare & pull request
-# Base: develop ← Compare: feature/order-delete-button
+# Base: main ← Compare: feature/order-delete-button
 
 # 7. Attendre CI (2-3 min)
 # Vérifier que tous les checks sont verts
@@ -238,8 +231,8 @@ git push -u origin feature/order-delete-button
 # GitHub → Merge pull request
 
 # 10. Cleanup
-git checkout develop
-git pull origin develop
+git checkout main
+git pull origin main
 git branch -d feature/order-delete-button
 ```
 
@@ -249,8 +242,8 @@ git branch -d feature/order-delete-button
 
 | ❌ Mauvais | ✅ Bon |
 |-----------|--------|
-| Pusher sur `main` directement | Créer une PR vers `develop` |
+| Pusher sur `main` directement | Créer une PR vers `main` |
 | Merger avec CI rouge | Attendre CI vert |
 | Une branche pour plusieurs features | Une branche = une feature |
 | Commits sans message clair | Commits conventionnels |
-| Oublier de pull avant création branche | Toujours `git pull origin develop` d'abord |
+| Oublier de pull avant création branche | Toujours `git pull origin main` d'abord |

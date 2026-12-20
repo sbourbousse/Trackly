@@ -1,6 +1,6 @@
-# Trackly - Frontend Business
+# Arrivo - Frontend Business
 
-Tableau de bord SvelteKit pour la gestion des tournees, livraisons et suivi.
+Tableau de bord SvelteKit pour la gestion des tournées, livraisons et suivi.
 
 ## Demarrage local
 
@@ -20,4 +20,5 @@ npm run preview
 ## Notes
 
 - UI en Svelte 5 (Runes).
-- Les donnees sont mockees pour le moment.
+- Les données viennent de l'API .NET ; un mode démo / offline fournit des mocks (dataset Montpellier).
+- Auth : inscription, vérification email, login JWT.

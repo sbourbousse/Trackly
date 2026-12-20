@@ -1,10 +1,10 @@
-# Trackly Driver - Application PWA Livreur
+# Arrivo Driver - Application PWA Livreur
 
-Application Progressive Web App (PWA) pour les livreurs Trackly.
+Application Progressive Web App (PWA) pour les livreurs Arrivo.
 
 ## Fonctionnalités
 
-- ✅ Connexion livreur
+- ✅ Connexion livreur (ID livreur, sans mot de passe à ce stade)
 - ✅ Liste des livraisons du jour
 - ✅ Détail d'une livraison
 - ✅ Géolocalisation en temps réel

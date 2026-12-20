@@ -8,7 +8,7 @@ title: Getting Started
 ## Prérequis
 
 - Node.js 20+
-- .NET 8+ (pour le backend)
+- .NET 9 (pour le backend)
 - Docker & Docker Compose (optionnel)
 - Git
 
@@ -35,6 +35,9 @@ cd frontend-driver && npm install
 
 # Frontend Tracking
 cd frontend-tracking && npm install
+
+# Landing
+cd frontend-landing-page && npm install
 ```
 
 ### 3. Configuration des variables d'environnement
@@ -82,6 +85,9 @@ cd frontend-driver && npm run dev
 
 # Frontend Tracking (port 3004)
 cd frontend-tracking && npm run dev
+
+# Landing (port 3000)
+cd frontend-landing-page && npm run dev
 ```
 
 ---

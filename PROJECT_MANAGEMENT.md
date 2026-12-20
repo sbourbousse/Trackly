@@ -1,8 +1,11 @@
 # Project Management
 
-This directory contains project management files for Trackly.
+Fichiers de pilotage du projet **Arrivo** (dépôt `sbourbousse/Trackly`).
 
-- ROADMAP.md — Product roadmap and MVP planning
-- PROJECT_STATE.md — Current project status and progress
+- `ROADMAP.md` — Feuille de route produit
+- `PROJECT_STATE.md` — État actuel et progression
+- `todo.md` — Tâches atomiques
+- `project-roadmap.md` — Vision long terme
+- `DEVELOPMENT_BIBLE.md` — Workflow de développement
 
-Generated: 2026-02-11 10:54:26 UTC
+Mis à jour : 2026-12-20

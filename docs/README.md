@@ -1,6 +1,6 @@
-# Documentation Trackly
+# Documentation Arrivo
 
-Bienvenue dans la documentation complète du projet Trackly, une solution SaaS de gestion de livraisons pour TPE et artisans.
+Bienvenue dans la documentation complète du projet **Arrivo** (`arrivo.pro`), SaaS de gestion de livraisons pour TPE et artisans. Le dépôt GitHub reste `sbourbousse/Trackly`.
 
 ## Structure de la Documentation
 

@@ -1,6 +1,6 @@
 # Workflows CI/CD Simplifiés
 
-Ce dossier contient les workflows GitHub Actions simplifiés pour Trackly.
+Ce dossier contient les workflows GitHub Actions simplifiés pour Arrivo (dépôt Trackly).
 
 ## Structure
 
@@ -10,6 +10,7 @@ Ce dossier contient les workflows GitHub Actions simplifiés pour Trackly.
 | `2-deploy-backend.yml` | Déploie le backend sur Railway | **Manuel** |
 | `3-deploy-frontends.yml` | Déploie les frontends sur Vercel | **Manuel** |
 | `4-deploy-all.yml` | Déploie tout (backend + frontends) | **Manuel** |
+| `5-e2e-tests.yml` | Tests Playwright | **Manuel** |
 
 ## Utilisation
 

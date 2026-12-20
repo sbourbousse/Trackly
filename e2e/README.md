@@ -1,6 +1,6 @@
-# 🧪 Tests E2E Playwright - Trackly
+# 🧪 Tests E2E Playwright - Arrivo
 
-Suite de tests end-to-end complète pour toutes les applications Trackly.
+Suite de tests end-to-end pour les applications Arrivo (business, driver, tracking).
 
 ## 📁 Structure
 
@@ -120,10 +120,7 @@ PLAYWRIGHT_BASE_URL=http://localhost:3004
 
 ### CI/CD
 
-Les tests s'exécutent automatiquement sur :
-- **Push** sur `develop` et `main`
-- **Pull Request** vers `develop` et `main`
-- **Manuellement** via `workflow_dispatch`
+Les tests s'exécutent **uniquement à la demande** via `workflow_dispatch` (`5-e2e-tests.yml`). Ils ne sont plus lancés automatiquement sur chaque push ou PR.
 
 ## 📝 Scénarios couverts
 

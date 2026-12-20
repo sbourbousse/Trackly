@@ -3,6 +3,24 @@
 > **Usage** : Résumé de ce qui a été fait après chaque tâche complétée.
 > Format : Date | Tâche | Fichiers modifiés | Notes
 
+## 2026-12-20 | Réalignement documentaire Arrivo
+
+**Tâche** : Auditer le dépôt `main` + branches et réaligner les docs de pilotage sur le code réel. Aucun changement applicatif.
+
+**Fichiers modifiés** :
+- `PROJECT_STATE.md`, `ROADMAP.md`, `todo.md`, `project-roadmap.md`, `PROJECT_MANAGEMENT.md`
+- `DEVELOPMENT_BIBLE.md`, `README.md` (création)
+- `docs/product-status.md`, `docs/current-sprint.md`, `docs/project-log.md`, `docs/README.md`, `docs/index.md`
+- `docs/architecture.md`, `docs/architecture-map.md`, `docs/getting-started.md`
+- README des 4 frontends, `e2e/README.md`, `.github/workflows/README.md`
+
+**Résultat** :
+- Les docs de février 2026 décrivaient un MVP à ~35 %. L'audit établit un MVP fonctionnel à ~72 %.
+- Nom produit documenté : **Arrivo** (`arrivo.pro`). Identité technique Trackly conservée.
+- Roadmap recentrée sur sécurité API, Stripe, SMS, CTA landing et CI .NET 9.
+
+---
+
 ## 2026-02-28 | Envoi d'emails avec Resend
 
 **Tâche** : Utiliser Resend pour l'envoi des emails (création de compte / code de vérification et tout autre email).

@@ -1,6 +1,6 @@
-# Trackly - Frontend Tracking (Client)
+# Arrivo - Frontend Tracking (Client)
 
-Application cliente ultra-légère pour le suivi des livraisons en temps réel.
+Application cliente pour le suivi des livraisons en temps réel.
 
 ## Caractéristiques
 
@@ -8,8 +8,8 @@ Application cliente ultra-légère pour le suivi des livraisons en temps réel.
 - **Tailwind CSS** + **Framer Motion** pour les animations
 - **React Leaflet** pour l'affichage de la carte
 - Rafraîchissement automatique toutes les 30 secondes
-- Optimisé pour mobile (< 50kb compressé)
-- Design moderne avec le logo Trackly intégré
+- Optimisé pour mobile
+- Design Arrivo
 
 ## Actions rapides
 
@@ -27,15 +27,15 @@ L'application sera accessible sur http://localhost:3004
 
 ## API Backend
 
-L'application consomme l'API backend Trackly :
-- `GET /api/deliveries/{id}` - Détails complets de la livraison
-- `GET /api/deliveries/{id}/tracking` - Statut de suivi simple
+L'application consomme l'API backend Arrivo :
+- `GET /api/public/deliveries/{id}/tracking` - Détail public de suivi
+- Hub SignalR `/hubs/tracking` - position et statut en temps réel
 
 ## URL de suivi
 
-Format de l'URL : `https://trackly.app/track/{deliveryId}`
+Format de l'URL locale : `http://localhost:3004/tracking/{deliveryId}`
 
-Cette URL est partagée au client par SMS ou email.
+L'envoi automatique du lien par SMS n'est pas encore implémenté.
 
 ## Design System
 

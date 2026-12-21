@@ -1,0 +1,54 @@
+{
+	"name": "arrivo",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"start": "node build",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"db:start": "docker compose up -d --wait",
+		"db:stop": "docker compose stop",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "drizzle-kit migrate",
+		"db:seed": "node --env-file=.env scripts/seed.ts",
+		"db:studio": "drizzle-kit studio",
+		"test": "vitest run",
+		"test:e2e": "playwright test",
+		"test:all": "vitest run && playwright test"
+	},
+	"devDependencies": {
+		"@fontsource-variable/inter": "^5.3.2",
+		"@fontsource-variable/space-grotesk": "^5.3.1",
+		"@playwright/test": "^1.66.1",
+		"@sveltejs/adapter-node": "^6.0.2",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/leaflet": "^1.9.23",
+		"@types/node": "^24",
+		"drizzle-kit": "^0.31.11",
+		"drizzle-orm": "^0.45.4",
+		"postgres": "^4.1.1",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.8",
+		"vitest": "^5.1.2"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"dependencies": {
+		"leaflet": "^1.9.4"
+	}
+}

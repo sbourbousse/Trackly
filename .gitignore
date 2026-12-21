@@ -43,3 +43,5 @@ site/
 venv/
 *.pyc
 __pycache__/
+# Secret local, ne jamais committer
+docker-compose.override.yml

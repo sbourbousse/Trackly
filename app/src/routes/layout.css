@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
+/* Les couleurs et polices de la maquette v1. Les contrastes texte/fond passent 4,5:1. */
+@theme {
+	--font-sans: 'Inter Variable', system-ui, sans-serif;
+	--font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+
+	--color-ink: #12201e;
+	--color-ink-2: #3d4a47;
+	--color-ink-3: #55625f;
+	--color-ink-4: #6b7775;
+	--color-line: #dde3e2;
+	--color-line-soft: #e9edec;
+	--color-field: #b9c3c1;
+	--color-ground: #f4f6f6;
+	--color-muted: #eef1f1;
+
+	--color-brand: #0b7a6e;
+	--color-brand-ink: #075e55;
+	--color-brand-deep: #04423c;
+	--color-brand-soft: #e1f2ef;
+
+	--color-going: #ffb52e;
+	--color-note: #fff0d1;
+	--color-note-ink: #5c3800;
+	--color-danger: #a3290f;
+	--color-danger-soft: #fbe7e2;
+}
+
+@layer base {
+	html {
+		background: var(--color-ground);
+		color: var(--color-ink);
+		-webkit-text-size-adjust: 100%;
+	}
+	h1,
+	h2 {
+		font-family: var(--font-display);
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+	:focus-visible {
+		outline: 3px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+}
+
+/* Boutons et champs : cibles tactiles de 48 px minimum. */
+@utility btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 3rem;
+	padding-inline: 1.25rem;
+	border-radius: 0.625rem;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	&:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+}
+
+@utility field {
+	min-height: 3.25rem;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.75rem 0.875rem;
+	border-radius: 0.625rem;
+	border: 1px solid var(--color-field);
+	background: white;
+	color: var(--color-ink);
+	&::placeholder {
+		color: var(--color-ink-4);
+	}
+}
+
+@utility card {
+	background: white;
+	border: 1px solid var(--color-line);
+	border-radius: 0.875rem;
+}

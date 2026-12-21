@@ -1,0 +1,23 @@
+# Base de données locale d'Arrivo.
+# Port 5433 pour ne pas entrer en conflit avec l'ancien conteneur trackly-postgres (5432).
+name: arrivo
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: arrivo-db
+    restart: unless-stopped
+    ports:
+      - 5433:5432
+    environment:
+      POSTGRES_USER: arrivo
+      POSTGRES_PASSWORD: arrivo
+      POSTGRES_DB: arrivo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U arrivo']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  pgdata:

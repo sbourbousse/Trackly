@@ -4,7 +4,7 @@ Mis à jour le 2026-12-21. À relire en début de chaque nouvelle conversation s
 
 ## Où on en est
 
-La v1 est dans `app/` (branche git `v1`). Elle remplace l'ancienne version (`backend/`, `frontend-*`),
+La v1 est dans `app/` (branche git `v1`, poussée sur GitHub). Elle remplace l'ancienne version (`backend/`, `frontend-*`),
 qui n'est plus développée ; ses conteneurs Docker `trackly-backend` et `trackly-postgres` sont arrêtés
 (pas supprimés).
 
@@ -33,11 +33,10 @@ Fait et testé :
 - [ ] Compte Brevo : clé API dans `app/.env` (`BREVO_API_KEY`), crédits SMS.
 - [ ] Brevo : domaine arrivo.pro et expéditeur `connexion@arrivo.pro` validés (enregistrements DNS chez le registraire).
 - [ ] Brevo : vérifier que le nom d'expéditeur SMS « Arrivo » est accepté pour la France.
-- [ ] Dire si on committe le travail sur la branche `v1` (rien n'est committé au 2026-12-21).
 
 ## Suite proposée (dans l'ordre)
 
-1. **Committer** la v1 sur `v1` et lancer les tests à chaque push (GitHub Actions).
+1. **Lancer les tests à chaque push** (GitHub Actions). La v1 est committée et poussée sur GitHub (branche `v1`) depuis le 2026-12-21.
 2. **Mise en ligne** sur arrivo.pro, en https — *choix d'hébergeur et coût à valider par Sylvain*.
 3. **Premier vrai SMS et e-mail** de bout en bout, une fois Brevo et le domaine prêts.
 4. **RGPD minimal** : mentions légales, politique de confidentialité, effacement automatique des
